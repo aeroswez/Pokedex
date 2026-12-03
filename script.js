@@ -21,19 +21,18 @@ function renderPokeCharacters(offsetCount){
 }
 
 async function loadMorePokeMon() {
-    let containerRef = document.getElementById("characterContainer");
-    let spinnerRef = document.getElementById("pokeBallSpinner");
     let buttonRef= document.getElementById("loadMoreButton");
-    
-    buttonRef.disabled= true;
-    spinnerRef.style.display= "block";
-    limitCount += 20;
-    offsetCount += 20;
-    let morePokeApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limitCount}&offset=${offsetCount}`);
-    myCharactersJSON = await morePokeApiResponse.json();
-    renderPokeCharacters(offsetCount);   
- 
-    spinnerRef.style.display= "none";
-    buttonRef.disabled=false;
-    buttonRef.scrollIntoView({ behavior: "smooth", block: "center" });
+    let overlayRef = document.getElementById("loadingOverlay");
+
+    buttonRef.disabled = true;
+    overlayRef.style.display = "flex";
+
+        limitCount += 20;
+        offsetCount += 20;
+        let morePokeApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limitCount}&offset=${offsetCount}`);
+        myCharactersJSON = await morePokeApiResponse.json();
+        renderPokeCharacters(offsetCount);
+        overlayRef.style.display = "none";
+        buttonRef.disabled = false;
+    buttonRef.scrollIntoView({ behavior: "instant", block: "center" });
 }

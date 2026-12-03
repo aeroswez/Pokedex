@@ -71,7 +71,6 @@
 }
 
 .pokeBall{
-    display: none;
     height: 200px;
     width: 200px;
     border: 13px solid #383434;
@@ -138,4 +137,14 @@
     align-items: center;
     height: 80px;
     background-color: rgb(230, 230, 103);
+}
+
+.loadingOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
 }
