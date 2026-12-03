@@ -1,0 +1,32 @@
+*{
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Anta';
+}
+
+.headerSection{
+    background-color: rgb(230, 230, 103);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 80px;
+    
+}
+
+.headerInfo{
+    display: flex;
+    gap:10px;
+    justify-content: center;
+    align-items: center;
+    color: green;
+}
+
+.headerInfo img{
+    width: 50px;
+    height: 50px;
+}
+
+.mainSection{
+    height: 100dvh;
+    background-color: rgb(241, 241, 190);
+}
