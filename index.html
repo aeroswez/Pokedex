@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./style.css">
     <link rel="icon" type="image/x-icon" href="./assets/img/pikachu.png">
 </head>
-<body>
+<body onload="getPokeApi()">
     <header>
         <div class="headerSection">
             <div class="headerInfo">
@@ -22,10 +22,33 @@
     </header>
 
     <main class="mainSection">
-        <div id="charContainer">
 
+          <div class="containerClass">
+
+              
+           
+
+        <div id="characterContainer" class="characterContainerClass">
+    
+            </div>   
+    
+            <div id="loadMore" class="loadMoreClass">
+                <div class="pokeBall" id="pokeBallSpinner">
+            
+        </div>
+                <button id="loadMoreButton" class="loadMoreClass" onclick="loadMorePokeMon()">Load more </button>
+            </div>
+
+           
         </div>
     </main>
+
+    <footer>
+        <div class="footerSection">
+            <p>&#169; 2026 Sweta Singh</p>
+            <p> Pokedex</p>
+        </div>
+    </footer>
     
 </body>
 </html>
