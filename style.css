@@ -191,8 +191,8 @@ main{
 .image-dialog{
    position: fixed;
    margin: auto;
-   background-color: #09212A;
-   color: white;
+   background-color:rgb(237, 237, 198);
+   color: black;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -200,6 +200,7 @@ main{
     border: none;
     overflow: hidden;
     scrollbar-width: none;
+    height: 500px;
 }
 
 .close-button{
@@ -222,14 +223,20 @@ main{
 .dialog-content{
     display: flex;
     justify-content: center;
-    align-items: center;
+    height:250px;
+    width: 100%;
+    
+}
+
+.dialog-content img{
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: contain;
+    border: 2px solid #383434;
 }
 
 .imageInDialog{
-    height: min(375px, 45dvh);
-    width: min(560px, 100%);
-    max-width: 100%;
-    max-height: 100%;
+   
     object-fit: contain;
 }
 

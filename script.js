@@ -3,13 +3,18 @@ let limitCount = 20;
 let offsetCount =0;
 let myImagesJSON = [];
 let myCharNames=[];
+let myHeightJSON = [];
+let myWeightJSON = [];
+let myTypesJSON = {};
 
 
 async function getPokeApi() {
     let pokeApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limitCount}&offset=${offsetCount}`);
     myCharactersJSON = await pokeApiResponse.json();
     await getPokeImages(offsetCount);
+    await getPokeHeightWeight(offsetCount);
     renderPokeCharacters(offsetCount);
+   
    
 }
 
@@ -29,6 +34,37 @@ async function getPokeApi() {
 }
  } 
 
+ async function getPokeHeightWeight(offsetCount) {
+
+    for(offsetCount; offsetCount < limitCount ; offsetCount++  ){
+    let pokeHeightApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount+1}`);
+    let pokeheightWeight = await pokeHeightApiResponse.json();
+    myHeightJSON.push(pokeheightWeight.height);  
+    myWeightJSON.push(pokeheightWeight.weight);
+   
+    console.log("type is", pokeheightWeight.types[0].type.name);
+    myTypesJSON[offsetCount] = {"height": pokeheightWeight.height, "weight": pokeheightWeight.weight, "type1": pokeheightWeight.types[0].type.name,
+                                "url1": pokeheightWeight.types[0].type.url, "typeImage1": await getPokeTypeImage(pokeheightWeight.types[0].type.url),
+                                };
+         
+        
+    };
+
+
+    //sprites['generation-viii']['sword-shield'].symbol_icon
+
+
+}
+
+async function getPokeTypeImage(typeUrl) {
+    let pokeTypeApiResponse = await fetch(typeUrl);
+    let pokeTypeImage = await pokeTypeApiResponse.json();
+    console.log("type image is", pokeTypeImage);
+    return pokeTypeImage;
+}
+ 
+
+
 function renderPokeCharacters(offsetCount){
     let containerRef = document.getElementById("characterContainer");
 
@@ -44,11 +80,16 @@ function renderPokeCharacters(offsetCount){
                                 <div class = "showImage">
                                     <img src="${myImagesJSON[offsetCount]}" onclick="openImage(${offsetCount})">
                                 </div>
-                                </div>`
+                                <div class = "showType">
+                                    <img src="${myTypesJSON[offsetCount].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[offsetCount].type1}">
+                                </div>
+                                </div>`;
+    }
                                  }
 
         console.log(myCharNames);
-}
+        
+
 
 async function loadMorePokeMon() {
     let buttonRef= document.getElementById("loadMoreButton");
@@ -62,6 +103,7 @@ async function loadMorePokeMon() {
         let morePokeApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limitCount}&offset=${offsetCount}`);
         myCharactersJSON = await morePokeApiResponse.json();
         await getPokeImages(offsetCount);
+        await getPokeHeightWeight(offsetCount);
         renderPokeCharacters(offsetCount);
         overlayRef.style.display = "none";
         buttonRef.disabled = false;
@@ -111,6 +153,11 @@ function renderDialog(index) {
                             <section>
                             <div class="dialog-content" id="dialogueDescription">
                             <img class="imageInDialog" src="${myImagesJSON[index]}">
+                            </div>
+                            <div>
+                            <p> Height: ${myTypesJSON[index].height} </p>
+                            <p> Weight: ${myTypesJSON[index].weight} </p>
+                            <p> Type: ${myTypesJSON[index].type1} </p>
                             </div>
                             </section>
 
