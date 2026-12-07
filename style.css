@@ -4,6 +4,11 @@
     font-family: 'Anta';
 }
 
+main{
+    width: 100%;
+    display: flex;
+}
+
 .headerSection{
     background-color: rgb(230, 230, 103);
     display: flex;
@@ -44,11 +49,34 @@
     display: flex;
     justify-content:space-between;
     padding: 5px;
-    width: 400px;
-    height: 500px;
+    
+}
+
+.showDetails{
+    width: 300px;
+    height: 300px;
     background-color: rgb(72, 153, 220);
     font-size: 22px;
+    display: flex;
+    flex-direction: column;
+   
 }
+
+.showImage{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: #383434 2px solid;
+    background-color: rgb(202, 192, 168);
+    
+}
+
+.showImage img{
+    width: 200px;
+    height: 200px;
+}
+
+
 
 .loadMoreClass{
     background-color: rgb(226, 70, 70);
@@ -147,4 +175,86 @@
     z-index: 1000;
     align-items: center;
     justify-content: center;
+}
+
+.dialog-header{
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.image-dialog:not([open]){
+    display: none;
+}
+
+
+.image-dialog{
+   position: fixed;
+   margin: auto;
+   background-color: #09212A;
+   color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 32px;
+    border: none;
+    overflow: hidden;
+    scrollbar-width: none;
+}
+
+.close-button{
+   height:32px;
+   width:32px;
+   padding:4px;
+   background-color: transparent;
+   background-repeat: no-repeat;
+   border: none;
+   cursor: pointer;
+   color: white;
+   background-image: url('./assets/icons/Close\ icon.png');
+}
+
+.close-button:hover{
+    background-color: #124658;
+    border-radius: 50%;
+}
+
+.dialog-content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imageInDialog{
+    height: min(375px, 45dvh);
+    width: min(560px, 100%);
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.dialog-footer{
+    display: flex;
+    gap:56px;
+    justify-content: center;
+}
+
+.footer-button-back{
+    height: 60px;
+    width: 60px;
+    background-image: url('./assets/icons/ButtonBack.png');
+    background-size: cover;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+.footer-button-next{
+    height: 60px;
+    width: 60px;
+    background-image: url('./assets/icons/ButtonForward.png');
+    background-size: cover;
+    border: none;
+    cursor: pointer;
+    background-color: transparent;
 }
