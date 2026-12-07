@@ -30,6 +30,8 @@ async function getPokeApi() {
     }else{ 
     myImagesJSON.push(pokeimage.sprites.versions['generation-viii']['sword-shield'].front_default);
     }
+
+   console.log("api is" , pokeimage);
     
 }
  } 
@@ -155,10 +157,29 @@ function renderDialog(index) {
                             <img class="imageInDialog" src="${myImagesJSON[index]}">
                             </div>
                             <div>
-                            <p> Height: ${myTypesJSON[index].height} </p>
-                            <p> Weight: ${myTypesJSON[index].weight} </p>
-                            <p> Type: ${myTypesJSON[index].type1} </p>
+                            <ul>
+                                <li><a href="#main" onclick="switchContent('main')">Main</a>
+                                </li>
+                                <li><a href="#stats" onclick="switchContent('stats')">Stats</a></li>
+                                <li><a href="#evolution" onclick="switchContent('evolution')">Evolution Chain</a></li>
+                                </ul>
+                           
                             </div>
+                            <div class="mainContent" id="main">
+                                 <p> Height: ${parseFloat((myTypesJSON[index].height)*0.1).toFixed(1)} meters </p>
+                                <p> Weight: ${parseFloat((myTypesJSON[index].weight)*0.1).toFixed(1)} kg </p>
+                                <p> Type: ${myTypesJSON[index].type1} </p>
+                            </div>
+
+                            <div class="statsContent" id="stats" style="display: none;">
+                                <p> Stats content goes here </p>
+                            </div>
+
+                            <div class="evolutionContent" id="evolution" style="display: none;">
+                                <p> Evolution content goes here </p>
+                            </div>
+
+                        
                             </section>
 
                             <footer>
@@ -189,4 +210,19 @@ function nextImage(index) {
     dialogRef.close();
     const nextIndex = (index + 1) % myCharNames.length;
     openImage(nextIndex);
+}
+
+function switchContent(contentId) {
+    const mainContent = document.getElementById('main');
+    const statsContent = document.getElementById('stats');
+    const evolutionContent = document.getElementById('evolution');
+
+    mainContent.style.display = 'none';
+    statsContent.style.display = 'none';
+    evolutionContent.style.display = 'none';
+
+    const content = document.getElementById(contentId);
+    if (content) {
+        content.style.display = 'block';
+    }
 }
