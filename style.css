@@ -180,115 +180,294 @@ main{
 .dialog-header{
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
-
 
 .image-dialog:not([open]){
     display: none;
 }
 
-
 .image-dialog{
-   position: fixed;
-   margin: auto;
-   background-color:rgb(237, 237, 198);
-   color: black;
+    width: min(640px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    background: #f7f8e9;
+    color: #20302b;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    border-radius: 32px;
-    border: none;
-    overflow: hidden;
-    scrollbar-width: none;
-    height: 500px;
+    border: 1px solid rgba(32, 48, 43, 0.14);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(10, 28, 22, 0.3);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.image-dialog::backdrop{
+    background: rgba(15, 30, 25, 0.64);
+    backdrop-filter: blur(4px);
+}
+
+.image-dialog > header{
+    padding: 16px 22px;
+    background: #e6e667;
+}
+
+.dialog-header h3{
+    margin: 0;
+    font-size: clamp(1.25rem, 4vw, 1.7rem);
+    text-transform: capitalize;
+}
+
+.image-dialog section{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    padding: 18px 22px;
+}
+
+.image-dialog section > div:last-child{
+    width: 100%;
 }
 
 .close-button{
-   height:32px;
-   width:32px;
-   padding:4px;
-   background-color: transparent;
-   background-repeat: no-repeat;
-   border: none;
-   cursor: pointer;
-   color: white;
-   background-image: url('./assets/icons/Close\ icon.png');
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.58);
+    background-image: url('./assets/icons/Close\ icon.png');
+    background-position: center;
+    background-size: 19px;
+    background-repeat: no-repeat;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .close-button:hover{
-    background-color: #124658;
-    border-radius: 50%;
+    background-color: white;
+    transform: rotate(90deg);
 }
 
 .dialog-content{
     display: flex;
     justify-content: center;
-    height:250px;
+    align-items: center;
+    min-height: clamp(150px, 26vh, 220px);
     width: 100%;
-    
+    overflow: hidden;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0, #e6f0dc 72%);
 }
 
 .dialog-content img{
-    max-width: 100px;
-    max-height: 100px;
+    width: clamp(130px, 28vw, 190px);
+    height: clamp(130px, 28vw, 190px);
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
-    border: 2px solid #383434;
+    border: 0;
+    filter: drop-shadow(0 10px 8px rgba(32, 48, 43, 0.18));
 }
 
 .imageInDialog{
-   
     object-fit: contain;
 }
 
 .dialog-footer{
     display: flex;
-    gap:56px;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 22px 16px;
+    border-top: 1px solid rgba(32, 48, 43, 0.1);
+}
+
+.dialog-footer p{
+    color: #53665b;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .footer-button-back{
-    height: 60px;
-    width: 60px;
+    flex: 0 0 46px;
+    height: 46px;
+    width: 46px;
     background-image: url('./assets/icons/ButtonBack.png');
     background-size: cover;
     border: none;
     cursor: pointer;
-    background-color: transparent;
+    background-color: #e7efdf;
+    border-radius: 50%;
+    transition: transform 160ms ease, background-color 160ms ease;
 }
 
 .footer-button-next{
-    height: 60px;
-    width: 60px;
+    flex: 0 0 46px;
+    height: 46px;
+    width: 46px;
     background-image: url('./assets/icons/ButtonForward.png');
     background-size: cover;
     border: none;
     cursor: pointer;
-    background-color: transparent;
+    background-color: #e7efdf;
+    border-radius: 50%;
+    transition: transform 160ms ease, background-color 160ms ease;
 }
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  background-color: rgb(117, 188, 117);
-  display: flex;
+.footer-button-back:hover,
+.footer-button-next:hover{
+    background-color: #d3e4c8;
+    transform: scale(1.06);
 }
 
-ul li{
-    border-right:2px solid rgb(5, 94, 5);
+.dialog-tabs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #e8eee1;
+    border-radius: 14px;
 }
 
-ul li:last-child {
-  border-right: none;
+.evolutionChain{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
 }
 
-ul li a {
-  display: block;
-  color: white;
-  padding: 14px 16px;
-  text-decoration: none;
+.evolutionPokemon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 112px;
+    padding: 10px 12px;
+    background: white;
+    border: 1px solid rgba(32, 48, 43, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(32, 48, 43, 0.08);
 }
 
-ul li a:hover {
-  background-color: rgb(51, 114, 51);
+.evolutionPokemon img{
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.evolutionPokemon p{
+    text-transform: capitalize;
+    color: #53665b;
+    text-align: center;
+}
+
+.statsContent{
+    position: relative;
+    width: 100%;
+    min-height: 220px;
+}
+
+.statsContent canvas{
+    max-width: 100%;
+}
+
+.mainContent{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+}
+
+.mainContent p{
+    padding: 14px;
+    background: white;
+    border-radius: 12px;
+    color: #53665b;
+}
+
+.dialog-tabs li{
+    flex: 1 1 auto;
+}
+
+.dialog-tabs a{
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #385043;
+    font-size: 0.95rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dialog-tabs a:hover,
+.dialog-tabs a:focus-visible{
+    background: #cfe0c5;
+    color: #20382b;
+}
+
+.image-dialog button:focus-visible,
+.dialog-tabs a:focus-visible{
+    outline: 3px solid #3c7c53;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px){
+    .image-dialog{
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        max-height: calc(100vh - 16px);
+        border-radius: 18px;
+    }
+
+    .image-dialog > header{
+        padding: 13px 16px;
+    }
+
+    .image-dialog section{
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .dialog-content{
+        min-height: 155px;
+    }
+
+    .dialog-tabs{
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .dialog-tabs a{
+        padding: 9px 7px;
+        font-size: 0.85rem;
+    }
+
+    .dialog-footer{
+        gap: 10px;
+        padding: 10px 16px 14px;
+    }
+
+    .footer-button-back,
+    .footer-button-next{
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .evolutionPokemon{
+        min-width: 96px;
+        padding: 8px;
+    }
+
+    .evolutionPokemon img{
+        width: 70px;
+        height: 70px;
+    }
 }

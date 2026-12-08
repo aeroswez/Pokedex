@@ -72,7 +72,6 @@ async function getPokeTypeImage(typeUrl) {
     let pokeImagesApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount+1}`);
     let pokeimage = await pokeImagesApiResponse.json();
     console.log("stats length is", pokeimage.stats.length);
-   
     myStatsJSON[offsetCount] =  pokeimage.stats;
     
      }
@@ -81,6 +80,8 @@ async function getPokeTypeImage(typeUrl) {
 
   
 } 
+
+
   
 
 
@@ -158,6 +159,8 @@ function openImage(index, contentId = 'main') {
 
     if (contentId === 'stats') {
         showStats(index);
+    } else if (contentId === 'evolution') {
+        showEvolutionChain(index);
     }
 
 }
@@ -183,11 +186,11 @@ function renderDialog(index, contentId) {
                             <img class="imageInDialog" src="${myImagesJSON[index]}">
                             </div>
                             <div>
-                            <ul>
+                            <ul class="dialog-tabs">
                                 <li><a href="#main" onclick="switchContent('main')">Main</a>
                                 </li>
                                 <li><a href="#stats" onclick="switchContent('stats'); showStats(${index})">Stats</a></li>
-                                <li><a href="#evolution" onclick="switchContent('evolution')">Evolution Chain</a></li>
+                                <li><a href="#evolution" onclick="switchContent('evolution'); showEvolutionChain(${index})">Evolution Chain</a></li>
                                 </ul>
                            
                             </div>
@@ -320,4 +323,69 @@ function searchPokemon() {
         }
     }
 }
+
+async function showEvolutionChain(index) {
+    const evolutionRef = document.getElementById('evolution');
+    evolutionRef.innerHTML = '<p>Loading evolution chain...</p>';
+
+    
+        const pokemonResponse = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${myCharNames[index]}`
+        );
+       
+        const pokemon = await pokemonResponse.json();
+
+        const speciesResponse = await fetch(pokemon.species.url);
+        
+        const species = await speciesResponse.json();
+
+        const chainResponse = await fetch(species.evolution_chain.url);
+       
+        const chainData = await chainResponse.json();
+
+        const evolutionsToCheck = [chainData.chain];
+        const evolutionNames = [];
+
+        while (evolutionsToCheck.length > 0) {
+            const currentEvolution = evolutionsToCheck.shift();
+            evolutionNames.push(currentEvolution.species.name);
+
+            for (let i = 0; i < currentEvolution.evolves_to.length; i++) {
+                evolutionsToCheck.push(currentEvolution.evolves_to[i]);
+            }
+        }
+
+        const evolutionPokemon = [];
+        for (let i = 0; i < evolutionNames.length; i++) {
+            const name = evolutionNames[i];
+            const detailsResponse = await fetch(
+                `https://pokeapi.co/api/v2/pokemon/${name}`
+            );
+            if (!detailsResponse.ok) {
+                throw new Error(`Could not load the image for ${name}.`);
+            }
+            const details = await detailsResponse.json();
+
+            let image = details.sprites.front_default;
+            const artwork = details.sprites.other
+                && details.sprites.other['official-artwork'];
+            if (artwork && artwork.front_default) {
+                image = artwork.front_default;
+            }
+
+            evolutionPokemon.push({ name: name, image: image });
+        }
+
+        let evolutionHtml = '<div class="evolutionChain">';
+        for (let i = 0; i < evolutionPokemon.length; i++) {
+            const pokemon = evolutionPokemon[i];
+            evolutionHtml += `
+                <div class="evolutionPokemon">
+                    <img src="${pokemon.image}" alt="${pokemon.name}">
+                </div>
+            `;
+        }
+        evolutionHtml += '</div>';
+        evolutionRef.innerHTML = evolutionHtml;
+    } 
 
