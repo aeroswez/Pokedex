@@ -102,6 +102,8 @@ function renderPokemonCard(index) {
 
 function renderPokeCharacters(offsetCount){
     let containerRef = document.getElementById("characterContainer");
+     const errorContainer = document.getElementById("errorContainer");
+    errorContainer.style.display = "none";
 
     for(offsetCount ; offsetCount < myCharactersJSON.results.length; offsetCount++){
         console.log("offset count is:", offsetCount);
@@ -299,6 +301,10 @@ function searchPokemon() {
     const searchTerm = inputField.value.trim().toLowerCase();
     const containerRef = document.getElementById("characterContainer");
     const loadMoreRef = document.getElementById("loadMore");
+    const errorContainer = document.getElementById("errorContainer");
+    
+    errorContainer.style.display = "none";
+    let pokemonFound = false;
 
     if (searchTerm.length > 0 && searchTerm.length < 3) {
         alert('Please enter at least 3 characters to search.');
@@ -309,6 +315,7 @@ function searchPokemon() {
 
     if (searchTerm === '') {
         loadMoreRef.style.display = '';
+        errorContainer.style.display = "none";
         for (let i = 0; i < myCharNames.length; i++) {
             containerRef.innerHTML += renderPokemonCard(i);
         }
@@ -320,8 +327,15 @@ function searchPokemon() {
     for (let i = 0; i < myCharNames.length; i++) {
         if (myCharNames[i].toLowerCase().includes(searchTerm)) {
             containerRef.innerHTML += renderPokemonCard(i);
+            pokemonFound = true;
         }
+        
     }
+
+    if (!pokemonFound) {
+        errorContainer.style.display = "flex";
+    }
+
 }
 
 async function showEvolutionChain(index) {

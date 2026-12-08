@@ -10,12 +10,20 @@ main{
 }
 
 .headerSection{
-    background-color: rgb(230, 230, 103);
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3vw, 40px);
+    background-color: transparent;
     display: flex;
     justify-content: space-around;
     align-items: center;
     height: 80px;
-    
+}
+
+header{
+    width: 100%;
+    background-color: rgb(230, 230, 103);
 }
 
 .headerInfo{
@@ -32,20 +40,26 @@ main{
 }
 
 .mainSection{
+    display: block;
+    width: 100%;
     background-color: rgb(241, 241, 190);
 }
 
 .characterContainerClass{
-    display: flex;
-     gap:20px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: clamp(16px, 2vw, 24px);
     justify-content: center;
-    align-items: center;
+    justify-items: center;
+    align-items: stretch;
+    width: 100%;
     max-width: 1440px;
-    padding: 64px 20px;
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 64px) clamp(12px, 2vw, 20px);
 }
 
 .showCharacters{
+    width:100%;
     display: flex;
     justify-content:space-between;
     padding: 5px;
@@ -53,12 +67,16 @@ main{
 }
 
 .showDetails{
-    width: 300px;
-    height: 300px;
-    background-color: rgb(72, 153, 220);
+    width: min(100%, 300px);
+    height: 350px;
+    background-color:#bdc9b1;
     font-size: 22px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    border-radius: 15px;
+    color: #7e7e3a;
+    cursor: pointer;
    
 }
 
@@ -66,8 +84,11 @@ main{
     display: flex;
     justify-content: center;
     align-items: center;
-    border: #383434 2px solid;
-    background-color: rgb(202, 192, 168);
+    background-color: #e6f0dc;
+    border: 1px solid #e6f0dc;
+    border-radius: 10px;
+    border: #e6f0dc;
+    width: fit-content;   
     
 }
 
@@ -77,9 +98,23 @@ main{
 }
 
 
+.showType img{
+    padding-top:20px;
+}
+
+input{
+    font-size: 20px;
+    color: #606017;
+}
+
+.searchButtonClass{
+    font-size: 20px;
+    color: #606017;
+}
+
 
 .loadMoreClass{
-    background-color: rgb(226, 70, 70);
+    background-color: #e7e75c;
     padding: 10px;
     font-size: 25px;
     display: flex;
@@ -88,6 +123,7 @@ main{
     border-radius: 10px;
     border: none;
     cursor: pointer;
+    color:#20382b;
 }
 
 .containerClass{
@@ -95,7 +131,10 @@ main{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding-bottom: 20px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 16px 20px;
 }
 
 .pokeBall{
@@ -160,11 +199,26 @@ main{
 }
 
 .footerSection{
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 3vw, 40px);
     display: flex;
     justify-content: space-around;
     align-items: center;
     height: 80px;
+    background-color: transparent;
+}
+
+footer{
+    width: 100%;
     background-color: rgb(230, 230, 103);
+}
+
+.searchContainer{
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .loadingOverlay {
@@ -417,6 +471,52 @@ main{
     outline: 3px solid #3c7c53;
     outline-offset: 3px;
 }
+
+.errorContainerClass{
+    background-image: url('./assets/img/notFound.jpg');
+    display:none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h4{
+    font-size: 80px;
+    color: #e6e667;
+}
+
+.errorContainerClass p{
+    font-size: 40px;
+    color: #e6e667;
+}
+
+@media (max-width: 600px){
+    .headerSection{
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .searchContainer{
+        width: 100%;
+    }
+
+    .searchContainer input{
+        flex: 1;
+        min-width: 0;
+    }
+}
+
 
 @media (max-width: 480px){
     .image-dialog{
