@@ -1,0 +1,80 @@
+
+@media (max-width: 600px){
+    .headerSection{
+        height: auto;
+        min-height: 80px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .searchContainer{
+        width: 100%;
+    }
+
+    .searchContainer input{
+       width: inherit;
+       font-size: 16px;
+    }
+
+    .searchButtonClass{
+        font-size: 16px;
+    }
+}
+
+
+@media (max-width: 480px){
+    .image-dialog{
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        max-height: calc(100vh - 16px);
+        border-radius: 18px;
+    }
+
+    .image-dialog > header{
+        padding: 13px 16px;
+    }
+
+    .image-dialog section{
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .dialog-content{
+        min-height: 155px;
+    }
+
+    .dialog-tabs{
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .dialog-tabs a{
+        padding: 9px 7px;
+        font-size: 0.85rem;
+    }
+
+    .dialog-footer{
+        gap: 10px;
+        padding: 10px 16px 14px;
+    }
+
+    .footer-button-back,
+    .footer-button-next{
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .evolutionPokemon{
+        min-width: 96px;
+        padding: 8px;
+    }
+
+    .evolutionPokemon img{
+        width: 70px;
+        height: 70px;
+    }
+}
