@@ -6,6 +6,8 @@ let myCharNames=[];
 let myHeightJSON = [];
 let myWeightJSON = [];
 let myTypesJSON = {};
+let myStatsJSON = {};
+let activeContent = 'main';
 
 
 async function getPokeApi() {
@@ -13,6 +15,7 @@ async function getPokeApi() {
     myCharactersJSON = await pokeApiResponse.json();
     await getPokeImages(offsetCount);
     await getPokeHeightWeight(offsetCount);
+    await getPokeStats(offsetCount);
     renderPokeCharacters(offsetCount);
    
    
@@ -41,10 +44,10 @@ async function getPokeApi() {
     for(offsetCount; offsetCount < limitCount ; offsetCount++  ){
     let pokeHeightApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount+1}`);
     let pokeheightWeight = await pokeHeightApiResponse.json();
-    myHeightJSON.push(pokeheightWeight.height);  
-    myWeightJSON.push(pokeheightWeight.weight);
+    //myHeightJSON.push(pokeheightWeight.height);  
+    //myWeightJSON.push(pokeheightWeight.weight);
    
-    console.log("type is", pokeheightWeight.types[0].type.name);
+    
     myTypesJSON[offsetCount] = {"height": pokeheightWeight.height, "weight": pokeheightWeight.weight, "type1": pokeheightWeight.types[0].type.name,
                                 "url1": pokeheightWeight.types[0].type.url, "typeImage1": await getPokeTypeImage(pokeheightWeight.types[0].type.url),
                                 };
@@ -61,10 +64,24 @@ async function getPokeApi() {
 async function getPokeTypeImage(typeUrl) {
     let pokeTypeApiResponse = await fetch(typeUrl);
     let pokeTypeImage = await pokeTypeApiResponse.json();
-    console.log("type image is", pokeTypeImage);
     return pokeTypeImage;
 }
- 
+
+  async function getPokeStats(offsetCount) {
+     for(offsetCount; offsetCount < limitCount ; offsetCount++  ){
+    let pokeImagesApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount+1}`);
+    let pokeimage = await pokeImagesApiResponse.json();
+    console.log("stats length is", pokeimage.stats.length);
+   
+    myStatsJSON[offsetCount] =  pokeimage.stats;
+    
+     }
+
+    
+
+  
+} 
+  
 
 
 function renderPokeCharacters(offsetCount){
@@ -106,6 +123,7 @@ async function loadMorePokeMon() {
         myCharactersJSON = await morePokeApiResponse.json();
         await getPokeImages(offsetCount);
         await getPokeHeightWeight(offsetCount);
+        await getPokeStats(offsetCount);
         renderPokeCharacters(offsetCount);
         overlayRef.style.display = "none";
         buttonRef.disabled = false;
@@ -113,9 +131,10 @@ async function loadMorePokeMon() {
     
 }
 
-function openImage(index) {
+function openImage(index, contentId = 'main') {
+    activeContent = contentId;
     const dialogRef = document.getElementById("dialogContainer");
-    dialogRef.innerHTML = renderDialog(index);
+    dialogRef.innerHTML = renderDialog(index, contentId);
 
     const dialogElement = document.getElementById(`imageDialog${index}`);
     dialogElement.classList.add("image-dialog");
@@ -134,10 +153,14 @@ function openImage(index) {
 
     dialogElement.showModal();
 
+    if (contentId === 'stats') {
+        showStats(index);
+    }
+
 }
 
 
-function renderDialog(index) {
+function renderDialog(index, contentId) {
     return `<dialog id="imageDialog${index}" tabindex="-1" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
                             <header>
                             <div class="dialog-header">
@@ -160,22 +183,22 @@ function renderDialog(index) {
                             <ul>
                                 <li><a href="#main" onclick="switchContent('main')">Main</a>
                                 </li>
-                                <li><a href="#stats" onclick="switchContent('stats')">Stats</a></li>
+                                <li><a href="#stats" onclick="switchContent('stats'); showStats(${index})">Stats</a></li>
                                 <li><a href="#evolution" onclick="switchContent('evolution')">Evolution Chain</a></li>
                                 </ul>
                            
                             </div>
-                            <div class="mainContent" id="main">
+                            <div class="mainContent" id="main" style="display: ${contentId === 'main' ? 'block' : 'none'};">
                                  <p> Height: ${parseFloat((myTypesJSON[index].height)*0.1).toFixed(1)} meters </p>
                                 <p> Weight: ${parseFloat((myTypesJSON[index].weight)*0.1).toFixed(1)} kg </p>
                                 <p> Type: ${myTypesJSON[index].type1} </p>
                             </div>
 
-                            <div class="statsContent" id="stats" style="display: none;">
-                                <p> Stats content goes here </p>
+                            <div class="statsContent" id="stats" style="display: ${contentId === 'stats' ? 'block' : 'none'};">
+                                <canvas id = "statsChart"></canvas>
                             </div>
 
-                            <div class="evolutionContent" id="evolution" style="display: none;">
+                            <div class="evolutionContent" id="evolution" style="display: ${contentId === 'evolution' ? 'block' : 'none'};">
                                 <p> Evolution content goes here </p>
                             </div>
 
@@ -199,20 +222,23 @@ function closeDialog(index) {
 }
 
 function previousImage(index) {
+    const contentId = activeContent;
     const dialogRef = document.getElementById(`imageDialog${index}`);
     dialogRef.close();
     const previousIndex = (index - 1 + myCharNames.length) % myCharNames.length;
-    openImage(previousIndex);
+    openImage(previousIndex, contentId);
 }
 
 function nextImage(index) {
+    const contentId = activeContent;
     const dialogRef = document.getElementById(`imageDialog${index}`);
     dialogRef.close();
     const nextIndex = (index + 1) % myCharNames.length;
-    openImage(nextIndex);
+    openImage(nextIndex, contentId);
 }
 
 function switchContent(contentId) {
+    activeContent = contentId;
     const mainContent = document.getElementById('main');
     const statsContent = document.getElementById('stats');
     const evolutionContent = document.getElementById('evolution');
@@ -226,3 +252,76 @@ function switchContent(contentId) {
         content.style.display = 'block';
     }
 }
+
+function showStats(index){
+     const ctx = document.getElementById('statsChart');
+     let labels= [];
+     let data= [];
+     console.log("stats", myStatsJSON[index]);
+   for(let numberOfStats=0 ; numberOfStats < myStatsJSON[index].length; numberOfStats++){
+
+    labels.push(myStatsJSON[index][numberOfStats].stat.name.replaceAll('-', ' '));
+    data.push(myStatsJSON[index][numberOfStats].base_stat);    
+   }
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Base Stats',
+        axis: 'y',
+        data: data,
+        borderWidth: 1
+      }]
+    },
+    options: {
+        indexAxis: 'y',
+        scales: {
+    y: {
+      ticks: {
+        autoSkip: false
+      }
+    }
+  }
+    } 
+  });
+
+    } 
+
+function searchPokemon() {
+    const inputField = document.getElementById('inputField');
+    const searchTerm = inputField.value.trim().toLowerCase();
+    const containerRef = document.getElementById("characterContainer");
+
+    inputField.setCustomValidity('');
+    if (searchTerm.length > 0 && searchTerm.length < 3) {
+        inputField.setCustomValidity('Please enter at least 3 characters to search.');
+        inputField.reportValidity();
+        return;
+    }
+
+    containerRef.innerHTML = '';
+
+    if (searchTerm === '') {
+        renderPokeCharacters(offsetCount); // Render all characters if search term is empty
+        return;
+    }
+
+    for (let i = 0; i < myCharNames.length; i++) {
+        if (myCharNames[i].toLowerCase().includes(searchTerm)) {
+            containerRef.innerHTML += `<div class = "showDetails">
+                                        <div class= "showCharacters"> 
+                                        <p>#${i + 1}</p>
+                                        <h5>${myCharNames[i]}</h5>
+                                        </div>
+                                        <div class = "showImage">
+                                            <img src="${myImagesJSON[i]}" onclick="openImage(${i})">
+                                        </div>
+                                        <div class = "showType">
+                                            <img src="${myTypesJSON[i].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[i].type1}">
+                                        </div>
+                                        </div>`;
+        }
+    }
+}
+

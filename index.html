@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="./script.js"></script>
     <link rel="stylesheet" href="./fonts.css">
     <link rel="stylesheet" href="./style.css">
@@ -16,7 +17,10 @@
                 <img src="./assets/img/pngegg.png">
                 <h1>Pokedex</h1>
             </div>
+            <div class="searchContainer">
             <input placeholder="Search your favourite" data-id="inputSearch" id="inputField">
+            <button id="searchButton" class="searchButtonClass" onclick="searchPokemon()">Search</button>
+            </div>
         </div>
 
     </header>

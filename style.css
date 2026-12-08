@@ -270,8 +270,16 @@ ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  background-color: #333333;
+  background-color: rgb(117, 188, 117);
   display: flex;
+}
+
+ul li{
+    border-right:2px solid rgb(5, 94, 5);
+}
+
+ul li:last-child {
+  border-right: none;
 }
 
 ul li a {
@@ -282,5 +290,5 @@ ul li a {
 }
 
 ul li a:hover {
-  background-color: #111111;
+  background-color: rgb(51, 114, 51);
 }
