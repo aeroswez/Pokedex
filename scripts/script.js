@@ -106,7 +106,18 @@ function openImage(index, contentId = 'main') {
     dialogRef.innerHTML = renderDialog(index, contentId);
     const dialogElement = document.getElementById(`imageDialog${index}`);
     dialogElement.classList.add("image-dialog");
-    dialogElement.addEventListener("keydown", (event) => {
+    keyListenersDialog(dialogElement, index);
+    dialogElement.showModal();
+    
+    if (contentId === 'stats') {
+        showStats(index);
+    } else if (contentId === 'evolution') {
+        showEvolutionChain(index);
+    }
+}
+
+function keyListenersDialog(dialogElement, index){
+     dialogElement.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             event.preventDefault();
             closeDialog(index);
@@ -117,12 +128,7 @@ function openImage(index, contentId = 'main') {
             closeDialog(index);
         }
     });
-    dialogElement.showModal();
-    if (contentId === 'stats') {
-        showStats(index);
-    } else if (contentId === 'evolution') {
-        showEvolutionChain(index);
-    }
+
 }
 
 
@@ -223,6 +229,7 @@ function searchPokemon() {
         errorContainer.style.display = "flex";
     }
 }
+
 
 function noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef) {
     if (searchTerm === '') {
