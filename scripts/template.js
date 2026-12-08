@@ -25,7 +25,7 @@ function renderDialog(index, contentId) {
                             </h3>
                             
                            <button type="button" aria-label="Close dialog" class="close-button" onclick="closeDialog(${index})">
-                           
+                           X
                            </button>
                             
                             </div>
@@ -70,4 +70,8 @@ function renderDialog(index, contentId) {
                             </footer>
                         </dialog>`;
 
+}
+
+function evolutionHTMLTemplate(evolutionPokemon, ){
+    
 }

@@ -287,25 +287,16 @@ footer{
 }
 
 .close-button{
-    flex: 0 0 36px;
+    
     width: 36px;
     height: 36px;
     padding: 5px;
-    background-color: rgba(255, 255, 255, 0.58);
-    background-image: url('./assets/icons/Close\ icon.png');
-    background-position: center;
-    background-size: 19px;
-    background-repeat: no-repeat;
     border: 0;
     border-radius: 50%;
     cursor: pointer;
-    transition: background-color 160ms ease, transform 160ms ease;
+   
 }
 
-.close-button:hover{
-    background-color: white;
-    transform: rotate(90deg);
-}
 
 .dialog-content{
     display: flex;

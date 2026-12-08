@@ -8,7 +8,6 @@ let myStatsJSON = {};
 let limitCount = 20;
 let offsetCount = 0;
 let activeContent = 'main';
-let pokeMonUrl = `https://pokeapi.co/api/v2/pokemon?limit=${limitCount}&offset=${offsetCount}`;
 
 
 async function getPokeApi() {
@@ -24,32 +23,26 @@ async function getPokeApiOffestLimit(offsetCount, limitCount) {
     await getPokeStats(offsetCount);
     renderPokeCharacters(offsetCount);
     console.log("myCharactersJSON", myCharactersJSON);
-
 }
 
 
 async function loadMorePokeMon() {
     let buttonRef = document.getElementById("loadMoreButton");
     let overlayRef = document.getElementById("loadingOverlay");
-
     buttonRef.disabled = true;
     overlayRef.style.display = "flex";
     limitCount += 20;
     offsetCount += 20;
-
     await getPokeApiOffestLimit(offsetCount, limitCount);
     overlayRef.style.display = "none";
     buttonRef.disabled = false;
     buttonRef.scrollIntoView({ behavior: "instant", block: "center" });
-
 }
 
+
 async function getPokeImages(offsetCount) {
-
     let pokeImagesApiResponse = myCharactersJSON.results.map(callPokemonApi);
-
     let allDataResolved = await Promise.all(pokeImagesApiResponse);
-    console.log("allDataResolved", allDataResolved);
     for (let i = 0; i < allDataResolved.length; i++) {
         if (allDataResolved[i].sprites.versions['generation-viii']['sword-shield'].front_default == null) {
             myImagesJSON.push(allDataResolved[i].sprites.front_default);
@@ -57,20 +50,6 @@ async function getPokeImages(offsetCount) {
             myImagesJSON.push(allDataResolved[i].sprites.versions['generation-viii']['sword-shield'].front_default);
         }
     }
-
-    /*  for (offsetCount; offsetCount < limitCount; offsetCount++) {
-         let pokeImagesApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount + 1}`);
-         let pokeimage = await pokeImagesApiResponse.json();
- 
-         if (pokeimage.sprites.versions['generation-viii']['sword-shield'].front_default == null) {
-             myImagesJSON.push(pokeimage.sprites.front_default);
-         } else {
-             myImagesJSON.push(pokeimage.sprites.versions['generation-viii']['sword-shield'].front_default);
-         }
- 
-         console.log("api is", pokeimage);
- 
-     } */
 }
 
 
@@ -84,23 +63,15 @@ async function getPokeHeightWeight(offsetCount) {
 
     let pokeHeightApiResponse = myCharactersJSON.results.map(callPokemonApi);
     let pokeheightWeight = await Promise.all(pokeHeightApiResponse);
-
     for (offsetCount; offsetCount < limitCount; offsetCount++) {
-        /* let pokeHeightApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount + 1}`);
-        let pokeheightWeight = await pokeHeightApiResponse.json();
-        //myHeightJSON.push(pokeheightWeight.height);  
-        //myWeightJSON.push(pokeheightWeight.weight);
- */
-
         myTypesJSON[offsetCount] = {
             "height": pokeheightWeight[offsetCount].height, "weight": pokeheightWeight[offsetCount].weight, "type1": pokeheightWeight[offsetCount].types[0].type.name,
             "url1": pokeheightWeight[offsetCount].types[0].type.url, "typeImage1": await getPokeTypeImage(pokeheightWeight[offsetCount].types[0].type.url),
         };
 
     };
-
-
 }
+
 
 async function getPokeTypeImage(typeUrl) {
     let pokeTypeApiResponse = await fetch(typeUrl);
@@ -108,13 +79,11 @@ async function getPokeTypeImage(typeUrl) {
     return pokeTypeImage;
 }
 
+
 async function getPokeStats(offsetCount) {
     let pokeStatsApiResponse = myCharactersJSON.results.map(callPokemonApi);
     let pokeStats = await Promise.all(pokeStatsApiResponse);
     for (offsetCount; offsetCount < limitCount; offsetCount++) {
-        /*  let pokeImagesApiResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${offsetCount + 1}`);
-         let pokeimage = await pokeImagesApiResponse.json(); */
-
         myStatsJSON[offsetCount] = pokeStats[offsetCount].stats;
     }
 }
@@ -154,9 +123,7 @@ function openImage(index, contentId = 'main') {
     } else if (contentId === 'evolution') {
         showEvolutionChain(index);
     }
-
 }
-
 
 
 function closeDialog(index) {
@@ -242,30 +209,19 @@ function searchPokemon() {
     const containerRef = document.getElementById("characterContainer");
     const loadMoreRef = document.getElementById("loadMore");
     const errorContainer = document.getElementById("errorContainer");
-
     errorContainer.style.display = "none";
     let pokemonFound = false;
-
-    checkInputField(searchTerm);
-
+     if (searchTerm.length > 0 && searchTerm.length < 3) {
+        alert('Please enter at least 3 characters to search.');
+        return;
+    } 
     containerRef.innerHTML = '';
-
     noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef);
-
     loadMoreRef.style.display = 'none';
-
-    for (let i = 0; i < myCharNames.length; i++) {
-        if (myCharNames[i].toLowerCase().includes(searchTerm)) {
-            containerRef.innerHTML += renderPokemonCard(i);
-            pokemonFound = true;
-        }
-
-    }
-
+    pokemonFound = renderSearchResults(searchTerm, containerRef);
     if (!pokemonFound) {
         errorContainer.style.display = "flex";
     }
-
 }
 
 function noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef) {
@@ -277,72 +233,74 @@ function noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef) 
         }
         return;
     }
-
 }
 
-function checkInputField(searchTerm) {
-     if (searchTerm.length > 0 && searchTerm.length < 3) {
-        alert('Please enter at least 3 characters to search.');
-        return;
+
+function renderSearchResults(searchTerm, containerRef){
+    for (let i = 0; i < myCharNames.length; i++) {
+        if (myCharNames[i].toLowerCase().includes(searchTerm)) {
+            containerRef.innerHTML += renderPokemonCard(i);
+        }
     }
-
+    return true;
 }
-
 
 
 async function showEvolutionChain(index) {
     const evolutionRef = document.getElementById('evolution');
     evolutionRef.innerHTML = '<p>Loading evolution chain...</p>';
+    const evolutionsToCheck = await getEvolutionChain(index);
+    const evolutionNames = [];
+    const evolutionPokemon = [];
+     while (evolutionsToCheck.length > 0) {
+        const currentEvolution = evolutionsToCheck.shift();
+        evolutionNames.push(currentEvolution.species.name);
+        for (let i = 0; i < currentEvolution.evolves_to.length; i++) {
+            evolutionsToCheck.push(currentEvolution.evolves_to[i]);
+        }
+    } 
+    await getEvolutionNamesImages(evolutionNames, evolutionPokemon);
+    renderEvolution(evolutionPokemon, evolutionRef);
+}
 
 
+async function getEvolutionChain(index){
     const pokemonResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${myCharNames[index]}`);
     const pokemon = await pokemonResponse.json();
     const speciesResponse = await fetch(pokemon.species.url);
     const species = await speciesResponse.json();
     const chainResponse = await fetch(species.evolution_chain.url);
     const chainData = await chainResponse.json();
-    const evolutionsToCheck = [chainData.chain];
-    const evolutionNames = [];
+    return [chainData.chain];
+}
 
-    while (evolutionsToCheck.length > 0) {
-        const currentEvolution = evolutionsToCheck.shift();
-        evolutionNames.push(currentEvolution.species.name);
-        for (let i = 0; i < currentEvolution.evolves_to.length; i++) {
-            evolutionsToCheck.push(currentEvolution.evolves_to[i]);
-        }
-    }
 
-    const evolutionPokemon = [];
+async function getEvolutionNamesImages(evolutionNames, evolutionPokemon){
     for (let i = 0; i < evolutionNames.length; i++) {
         const name = evolutionNames[i];
-        const detailsResponse = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${name}`
-        );
-        if (!detailsResponse.ok) {
-            throw new Error(`Could not load the image for ${name}.`);
+        const detailsResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+        const details = await detailsResponse.json();   
+    let image;
+    if (details.sprites.versions['generation-viii']['sword-shield'].front_default == null) {
+            image= details.sprites.front_default;
+        } else {
+            image= details.sprites.versions['generation-viii']['sword-shield'].front_default;
         }
-        const details = await detailsResponse.json();
-
-        let image = details.sprites.front_default;
-        const artwork = details.sprites.other
-            && details.sprites.other['official-artwork'];
-        if (artwork && artwork.front_default) {
-            image = artwork.front_default;
-        }
-
         evolutionPokemon.push({ name: name, image: image });
     }
+}
 
+
+function renderEvolution(evolutionPokemon, evolutionRef){
     let evolutionHtml = '<div class="evolutionChain">';
     for (let i = 0; i < evolutionPokemon.length; i++) {
         const pokemon = evolutionPokemon[i];
-        evolutionHtml += `
-                <div class="evolutionPokemon">
-                    <img src="${pokemon.image}" alt="${pokemon.name}">
-                </div>
-            `;
+        evolutionHtml += `<div class="evolutionPokemon">
+                            <img src="${pokemon.image}" alt="${pokemon.name}">
+                        </div>`;
     }
     evolutionHtml += '</div>';
     evolutionRef.innerHTML = evolutionHtml;
+
 }
 
