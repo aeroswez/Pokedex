@@ -18,7 +18,7 @@
                 <h1>Pokedex</h1>
             </div>
             <div class="searchContainer">
-            <input placeholder="Search your favourite" data-id="inputSearch" id="inputField">
+            <input placeholder="Search your favourite" data-id="inputSearch" id="inputField" oninput="if (!this.value.trim()) searchPokemon()">
             <button id="searchButton" class="searchButtonClass" onclick="searchPokemon()">Search</button>
             </div>
         </div>

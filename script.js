@@ -84,25 +84,28 @@ async function getPokeTypeImage(typeUrl) {
   
 
 
+function renderPokemonCard(index) {
+    return `<div class="showDetails">
+                <div class="showCharacters">
+                    <p>#${index + 1}</p>
+                    <h5>${myCharNames[index]}</h5>
+                </div>
+                <div class="showImage">
+                    <img src="${myImagesJSON[index]}" onclick="openImage(${index})">
+                </div>
+                <div class="showType">
+                    <img src="${myTypesJSON[index].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[index].type1}">
+                </div>
+            </div>`;
+}
+
 function renderPokeCharacters(offsetCount){
     let containerRef = document.getElementById("characterContainer");
-
 
     for(offsetCount ; offsetCount < myCharactersJSON.results.length; offsetCount++){
         console.log("offset count is:", offsetCount);
         myCharNames.push(myCharactersJSON.results[offsetCount].name);
-    containerRef.innerHTML += `<div class = "showDetails">
-                                <div class= "showCharacters"> 
-                                <p>#${offsetCount+1}</p>
-                                <h5>${myCharactersJSON.results[offsetCount].name}</h5>
-                                </div>
-                                <div class = "showImage">
-                                    <img src="${myImagesJSON[offsetCount]}" onclick="openImage(${offsetCount})">
-                                </div>
-                                <div class = "showType">
-                                    <img src="${myTypesJSON[offsetCount].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[offsetCount].type1}">
-                                </div>
-                                </div>`;
+        containerRef.innerHTML += renderPokemonCard(offsetCount);
     }
                                  }
 
@@ -292,35 +295,28 @@ function searchPokemon() {
     const inputField = document.getElementById('inputField');
     const searchTerm = inputField.value.trim().toLowerCase();
     const containerRef = document.getElementById("characterContainer");
+    const loadMoreRef = document.getElementById("loadMore");
 
-    inputField.setCustomValidity('');
     if (searchTerm.length > 0 && searchTerm.length < 3) {
-        inputField.setCustomValidity('Please enter at least 3 characters to search.');
-        inputField.reportValidity();
+        alert('Please enter at least 3 characters to search.');
         return;
     }
 
     containerRef.innerHTML = '';
 
     if (searchTerm === '') {
-        renderPokeCharacters(offsetCount); // Render all characters if search term is empty
+        loadMoreRef.style.display = '';
+        for (let i = 0; i < myCharNames.length; i++) {
+            containerRef.innerHTML += renderPokemonCard(i);
+        }
         return;
     }
 
+    loadMoreRef.style.display = 'none';
+
     for (let i = 0; i < myCharNames.length; i++) {
         if (myCharNames[i].toLowerCase().includes(searchTerm)) {
-            containerRef.innerHTML += `<div class = "showDetails">
-                                        <div class= "showCharacters"> 
-                                        <p>#${i + 1}</p>
-                                        <h5>${myCharNames[i]}</h5>
-                                        </div>
-                                        <div class = "showImage">
-                                            <img src="${myImagesJSON[i]}" onclick="openImage(${i})">
-                                        </div>
-                                        <div class = "showType">
-                                            <img src="${myTypesJSON[i].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[i].type1}">
-                                        </div>
-                                        </div>`;
+            containerRef.innerHTML += renderPokemonCard(i);
         }
     }
 }
