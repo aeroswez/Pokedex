@@ -22,7 +22,6 @@ async function getPokeApiOffestLimit(offsetCount, limitCount) {
     await getPokeHeightWeight(offsetCount);
     await getPokeStats(offsetCount);
     renderPokeCharacters(offsetCount);
-    console.log("myCharactersJSON", myCharactersJSON);
 }
 
 
@@ -60,7 +59,6 @@ async function callPokemonApi(singledata) {
 
 
 async function getPokeHeightWeight(offsetCount) {
-
     let pokeHeightApiResponse = myCharactersJSON.results.map(callPokemonApi);
     let pokeheightWeight = await Promise.all(pokeHeightApiResponse);
     for (offsetCount; offsetCount < limitCount; offsetCount++) {
@@ -108,13 +106,14 @@ function openImage(index, contentId = 'main') {
     dialogElement.classList.add("image-dialog");
     keyListenersDialog(dialogElement, index);
     dialogElement.showModal();
-    
+
     if (contentId === 'stats') {
         showStats(index);
     } else if (contentId === 'evolution') {
         showEvolutionChain(index);
     }
 }
+
 
 function keyListenersDialog(dialogElement, index){
      dialogElement.addEventListener("keydown", (event) => {
@@ -216,6 +215,7 @@ function searchPokemon() {
     const loadMoreRef = document.getElementById("loadMore");
     const errorContainer = document.getElementById("errorContainer");
     errorContainer.style.display = "none";
+    document.body.classList.remove("error-page");
     let pokemonFound = false;
      if (searchTerm.length > 0 && searchTerm.length < 3) {
         alert('Please enter at least 3 characters to search.');
@@ -223,10 +223,10 @@ function searchPokemon() {
     } 
     containerRef.innerHTML = '';
     noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef);
-    loadMoreRef.style.display = 'none';
     pokemonFound = renderSearchResults(searchTerm, containerRef);
     if (!pokemonFound) {
         errorContainer.style.display = "flex";
+        document.body.classList.add("error-page");
     }
 }
 
@@ -240,16 +240,21 @@ function noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef) 
         }
         return;
     }
+     loadMoreRef.style.display = 'none';
 }
 
 
 function renderSearchResults(searchTerm, containerRef){
+    let pokemonFound = false;
+
     for (let i = 0; i < myCharNames.length; i++) {
         if (myCharNames[i].toLowerCase().includes(searchTerm)) {
             containerRef.innerHTML += renderPokemonCard(i);
+            pokemonFound = true;
         }
     }
-    return true;
+
+    return pokemonFound;
 }
 
 

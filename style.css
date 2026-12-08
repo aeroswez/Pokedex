@@ -416,7 +416,6 @@ footer{
 .statsContent{
     position: relative;
     width: 100%;
-    min-height: 220px;
 }
 
 .statsContent canvas{
@@ -451,40 +450,45 @@ footer{
     transition: background-color 160ms ease, color 160ms ease;
 }
 
-.dialog-tabs a:hover,
-.dialog-tabs a:focus-visible{
-    background: #cfe0c5;
-    color: #20382b;
-}
-
-.image-dialog button:focus-visible,
-.dialog-tabs a:focus-visible{
-    outline: 3px solid #3c7c53;
-    outline-offset: 3px;
-}
 
 .errorContainerClass{
-    background-image: url('./assets/img/notFound.jpg');
     display:none;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
     width: 100%;
-    min-height: 100dvh;
-    display: flex;
+    height: auto;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
+
 h4{
     font-size: 80px;
-    color: #e6e667;
+    color: #89893c;
 }
+
 
 .errorContainerClass p{
     font-size: 40px;
-    color: #e6e667;
+    color: #89893c;
+    text-align: center;
+}
+
+body.error-page .mainSection {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+   
+}
+
+body.error-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+body.error-page #errorContainer {
+    flex: 1;
 }
 
 @media (max-width: 600px){
@@ -503,8 +507,12 @@ h4{
     }
 
     .searchContainer input{
-        flex: 1;
-        min-width: 0;
+       width: inherit;
+       font-size: 16px;
+    }
+
+    .searchButtonClass{
+        font-size: 16px;
     }
 }
 
