@@ -21,7 +21,7 @@
             </div>
             <div class="searchContainer">
             <input placeholder="Search your favourite" data-id="search-input" id="inputField" oninput="if (!this.value.trim()) searchPokemon()" onkeydown="if (event.key === 'Enter') document.getElementById('searchButton').click()">
-            <button data-id= "search-button" id="searchButton" class="searchButtonClass" onclick="searchPokemon()">Search</button>
+            <button data-id= "search-button" id="searchButton" class="searchButtonClass" aria-label="Search Pokemon" onclick="searchPokemon()">Search</button>
             </div>
         </div>
 
@@ -39,7 +39,7 @@
             </div>
     
             <div id="loadMore" class="loadMoreClass">
-                <button data-id = "load-more-button" id="loadMoreButton" class="loadMoreClass" onclick="loadMorePokeMon()">Load more </button>
+                <button data-id = "load-more-button" id="loadMoreButton" class="loadMoreClass" aria-label="Load more Pokemon" onclick="loadMorePokeMon()">Load more </button>
             </div>
 
            

@@ -4,18 +4,20 @@ function renderPokemonCard(index) {
                     <p>#${index + 1}</p>
                     <h5>${myCharNames[index]}</h5>
                 </div>
-                <div class="showImage">
+                <div class="showImage ${myTypesJSON[index].type1}">
                     <img data-id="card-image" src="${myImagesJSON[index]}" onclick="openImage(${index})">
                 </div>
                 <div class="showType">
                     <img src="${myTypesJSON[index].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[index].type1}">
+                    <img src="${myTypesJSON[index].typeImage2}" alt="${myTypesJSON[index].type2}">
+
                 </div>
             </div>`;
 }
 
 
 function renderDialog(index, contentId) {
-    return `<dialog data-id = "dialog" id="imageDialog${index}" tabindex="-1" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
+    return `<dialog data-id = "dialog" id="imageDialog${index}" tabindex="-1" aria-label="${myCharNames[index]} details" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
                 <header>
                     <div class="dialog-header">
                         <h3 id="dialogTitle" data-id = "overlay-pokemon-name">${myCharNames[index]}

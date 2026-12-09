@@ -342,7 +342,7 @@ footer{
     flex: 0 0 46px;
     height: 46px;
     width: 46px;
-    background-image: url('./assets/icons/ButtonBack.png');
+    background-image: url('../assets/icons/ButtonBack.png');
     background-size: cover;
     border: none;
     cursor: pointer;
@@ -355,7 +355,7 @@ footer{
     flex: 0 0 46px;
     height: 46px;
     width: 46px;
-    background-image: url('./assets/icons/ButtonForward.png');
+    background-image: url('../assets/icons/ButtonForward.png');
     background-size: cover;
     border: none;
     cursor: pointer;
@@ -489,4 +489,52 @@ body.error-page {
 
 body.error-page #errorContainer {
     flex: 1;
+}
+
+.grass{
+    background-color: rgb(128, 223, 128);
+}
+
+.poison{
+    background-color: rgb(231, 147, 231);
+}
+
+.fire{
+    background-color: rgb(217, 217, 60);
+}
+
+.flying{
+    background-color: rgb(115, 169, 217);
+}
+
+.water{
+    background-color: rgb(38, 90, 158);
+}
+
+.bug{
+    background-color: rgb(117, 163, 117);
+}
+
+.normal{
+    background-color: rgb(206, 203, 203);
+}
+
+.fighting{
+    background-color: rgb(229, 147, 147);
+}
+
+.ghost{
+    background-color: rgb(32, 32, 82);
+}
+
+.rock{
+    background-color: rgb(121, 93, 93);
+}
+
+.psychic{
+    background-color: rgb(239, 157, 127);
+}
+
+.electric{
+    background-color: rgb(241, 229, 68)
 }

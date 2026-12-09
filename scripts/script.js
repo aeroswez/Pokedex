@@ -59,15 +59,20 @@ async function callPokemonApi(singledata) {
 
 
 async function getPokeHeightWeight(offsetCount) {
-    let pokeHeightApiResponse = myCharactersJSON.results.map(callPokemonApi);
-    let pokeheightWeight = await Promise.all(pokeHeightApiResponse);
-    for (offsetCount; offsetCount < limitCount; offsetCount++) {
-        myTypesJSON[offsetCount] = {
-            "height": pokeheightWeight[offsetCount].height, "weight": pokeheightWeight[offsetCount].weight, "type1": pokeheightWeight[offsetCount].types[0].type.name,
-            "url1": pokeheightWeight[offsetCount].types[0].type.url, "typeImage1": await getPokeTypeImage(pokeheightWeight[offsetCount].types[0].type.url),
+    const pokemonData = await Promise.all(myCharactersJSON.results.map(callPokemonApi));
+    for (let index = offsetCount; index < limitCount; index++) {
+        const { height, weight, types } = pokemonData[index];
+        const [firstType, secondType] = types;
+        const secondTypeData = secondType? await getPokeTypeImage(secondType.type.url): null;
+        myTypesJSON[index] = {height,weight,
+            type1: firstType.type.name,
+            url1: firstType.type.url,
+            typeImage1: await getPokeTypeImage(firstType.type.url),
+            type2: secondType?.type.name ?? "",
+            url2: secondType?.type.url ?? "",
+            typeImage2: secondTypeData?.sprites?.['generation-viii']?.['sword-shield']?.symbol_icon ?? ""
         };
-
-    };
+    }
 }
 
 
