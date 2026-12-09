@@ -1,4 +1,16 @@
 
+@media (min-width: 950px){
+    body{
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .mainSection{
+        flex: 1;
+    }
+}
+
 @media (max-width: 600px){
     .headerSection{
         height: auto;
@@ -27,9 +39,7 @@
 
 @media (max-width: 480px){
     .image-dialog{
-        width: calc(100vw - 16px);
-        max-width: calc(100vw - 16px);
-        max-height: calc(100vh - 16px);
+         height:560px;
         border-radius: 18px;
     }
 

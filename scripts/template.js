@@ -17,6 +17,7 @@ function renderPokemonCard(index) {
 
 
 function renderDialog(index, contentId) {
+    const dialogPosition = visiblePokemonIndices.indexOf(index) + 1;
     return `<dialog data-id = "dialog" id="imageDialog${index}" tabindex="-1" aria-label="${myCharNames[index]} details" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
                 <header>
                     <div class="dialog-header">
@@ -54,7 +55,7 @@ function renderDialog(index, contentId) {
                 <footer>
                     <div class="dialog-footer">
                         <button data-id="prev-button" type="button" aria-label="Previous picture" class="footer-button-back" onclick="previousImage(${index})"></button>
-                            <p> ${index + 1} / ${myCharNames.length}</p>
+                            <p> ${dialogPosition} / ${visiblePokemonIndices.length}</p>
                         <button data-id="next-button" type="button" aria-label="Next picture" class="footer-button-next" onclick="nextImage(${index})"></button>
                     </div>
                 </footer>
