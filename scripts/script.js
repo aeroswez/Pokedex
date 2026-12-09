@@ -64,8 +64,9 @@ async function getPokeHeightWeight(offsetCount) {
         const pokemonIndex = offsetCount + index;
         const { height, weight, types } = pokemonData[index];
         const [firstType, secondType] = types;
-        const secondTypeData = secondType? await getPokeTypeImage(secondType.type.url): null;
-        myTypesJSON[pokemonIndex] = {height,weight,
+        const secondTypeData = secondType ? await getPokeTypeImage(secondType.type.url) : null;
+        myTypesJSON[pokemonIndex] = {
+            height, weight,
             type1: firstType.type.name,
             url1: firstType.type.url,
             typeImage1: await getPokeTypeImage(firstType.type.url),
@@ -123,8 +124,8 @@ function openImage(index, contentId = 'main') {
 }
 
 
-function keyListenersDialog(dialogElement, index){
-     dialogElement.addEventListener("keydown", (event) => {
+function keyListenersDialog(dialogElement, index) {
+    dialogElement.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             event.preventDefault();
             closeDialog(index);
@@ -220,29 +221,31 @@ function renderChart(displayPlace, labels, data) {
 
 
 function searchPokemon() {
-    const inputField = document.getElementById('inputField');
-    const searchTerm = inputField.value.trim().toLowerCase();
+    const searchTerm = document.getElementById('inputField').value.trim().toLowerCase();
     const containerRef = document.getElementById("characterContainer");
     const loadMoreRef = document.getElementById("loadMore");
     const errorContainer = document.getElementById("errorContainer");
     errorContainer.style.display = "none";
     document.body.classList.remove("error-page");
     let pokemonFound = false;
-     if (searchTerm.length > 0 && searchTerm.length < 3) {
-        alert('Please enter at least 3 characters to search.');
-        return;
-    } 
+    if (searchTerm.length > 0 && searchTerm.length < 3) {
+        return alert('Please enter at least 3 characters to search.');
+    }
+
     containerRef.innerHTML = '';
-     visiblePokemonIndices = [];
-     if (searchTerm === '') {
-         noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef);
-         return;
-     }
-     loadMoreRef.style.display = 'none';
+    visiblePokemonIndices = [];
+    errorPageAndNoSearch(searchTerm, loadMoreRef, errorContainer,containerRef)
+}
+  
+
+function errorPageAndNoSearch(searchTerm, loadMoreRef, errorContainer,containerRef,pokemonFound){
+      if (searchTerm === '') {
+        return noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef);
+    }
+    loadMoreRef.style.display = 'none';
     pokemonFound = renderSearchResults(searchTerm, containerRef);
     if (!pokemonFound) {
-        errorContainer.style.display = "flex";
-        document.body.classList.add("error-page");
+        noPokemonFound(errorContainer);
     }
 }
 
@@ -257,13 +260,12 @@ function noSearchResults(searchTerm, loadMoreRef, errorContainer, containerRef) 
         }
         return;
     }
-     loadMoreRef.style.display = 'none';
+    loadMoreRef.style.display = 'none';
 }
 
 
-function renderSearchResults(searchTerm, containerRef){
+function renderSearchResults(searchTerm, containerRef) {
     let pokemonFound = false;
-
     for (let i = 0; i < myCharNames.length; i++) {
         if (myCharNames[i].toLowerCase().includes(searchTerm)) {
             visiblePokemonIndices.push(i);
@@ -271,8 +273,14 @@ function renderSearchResults(searchTerm, containerRef){
             pokemonFound = true;
         }
     }
-
     return pokemonFound;
+}
+
+
+function noPokemonFound(errorContainer) {
+    errorContainer.style.display = "flex";
+    document.body.classList.add("error-page");
+
 }
 
 
@@ -282,20 +290,24 @@ async function showEvolutionChain(index) {
     const evolutionsToCheck = await getEvolutionChain(index);
     const evolutionNames = [];
     const evolutionPokemon = [];
-
-    for (let i = 0; i < evolutionsToCheck.length; i++) {
-        const currentEvolution = evolutionsToCheck[i];
-        evolutionNames.push(currentEvolution.species.name);
-    for (let j = 0; j < currentEvolution.evolves_to.length; j++) {
-        evolutionsToCheck.push(currentEvolution.evolves_to[j]);
-    }
-}
+    getEvolutionNames(evolutionsToCheck, evolutionNames);
     await getEvolutionNamesImages(evolutionNames, evolutionPokemon);
     renderEvolution(evolutionPokemon, evolutionRef);
 }
 
 
-async function getEvolutionChain(index){
+function getEvolutionNames(evolutionsToCheck, evolutionNames) {
+    for (let i = 0; i < evolutionsToCheck.length; i++) {
+        const currentEvolution = evolutionsToCheck[i];
+        evolutionNames.push(currentEvolution.species.name);
+        for (let j = 0; j < currentEvolution.evolves_to.length; j++) {
+            evolutionsToCheck.push(currentEvolution.evolves_to[j]);
+        }
+    }
+}
+
+
+async function getEvolutionChain(index) {
     const pokemonResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${myCharNames[index]}`);
     const pokemon = await pokemonResponse.json();
     const speciesResponse = await fetch(pokemon.species.url);
@@ -306,23 +318,23 @@ async function getEvolutionChain(index){
 }
 
 
-async function getEvolutionNamesImages(evolutionNames, evolutionPokemon){
+async function getEvolutionNamesImages(evolutionNames, evolutionPokemon) {
     for (let i = 0; i < evolutionNames.length; i++) {
         const name = evolutionNames[i];
         const detailsResponse = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
-        const details = await detailsResponse.json();   
-    let image;
-    if (details.sprites.versions['generation-vii']['lets-go-pikachu-lets-go-eevee'].front_default == null) {
-            image= details.sprites.front_default;
+        const details = await detailsResponse.json();
+        let image;
+        if (details.sprites.versions['generation-vii']['lets-go-pikachu-lets-go-eevee'].front_default == null) {
+            image = details.sprites.front_default;
         } else {
-            image= details.sprites.versions['generation-vii']['lets-go-pikachu-lets-go-eevee'].front_default;
+            image = details.sprites.versions['generation-vii']['lets-go-pikachu-lets-go-eevee'].front_default;
         }
         evolutionPokemon.push({ name: name, image: image });
     }
 }
 
 
-function renderEvolution(evolutionPokemon, evolutionRef){
+function renderEvolution(evolutionPokemon, evolutionRef) {
     let evolutionHtml = '<div class="evolutionChain">';
     for (let i = 0; i < evolutionPokemon.length; i++) {
         const pokemon = evolutionPokemon[i];
@@ -332,6 +344,5 @@ function renderEvolution(evolutionPokemon, evolutionRef){
     }
     evolutionHtml += '</div>';
     evolutionRef.innerHTML = evolutionHtml;
-
 }
 
