@@ -20,14 +20,14 @@
                 <h1>Pokedex</h1>
             </div>
             <div class="searchContainer">
-            <input placeholder="Search your favourite" data-id="inputSearch" id="inputField" oninput="if (!this.value.trim()) searchPokemon()" onkeydown="if (event.key === 'Enter') document.getElementById('searchButton').click()">
-            <button id="searchButton" class="searchButtonClass" onclick="searchPokemon()">Search</button>
+            <input placeholder="Search your favourite" data-id="search-input" id="inputField" oninput="if (!this.value.trim()) searchPokemon()" onkeydown="if (event.key === 'Enter') document.getElementById('searchButton').click()">
+            <button data-id= "search-button" id="searchButton" class="searchButtonClass" onclick="searchPokemon()">Search</button>
             </div>
         </div>
 
     </header>
 
-    <main class="mainSection">
+    <main class="mainSection" data-id="content">
 
           <div class="containerClass">
 
@@ -39,13 +39,13 @@
             </div>
     
             <div id="loadMore" class="loadMoreClass">
-                <button id="loadMoreButton" class="loadMoreClass" onclick="loadMorePokeMon()">Load more </button>
+                <button data-id = "load-more-button" id="loadMoreButton" class="loadMoreClass" onclick="loadMorePokeMon()">Load more </button>
             </div>
 
            
         </div>
 
-        <div id="errorContainer" class="errorContainerClass">
+        <div id="errorContainer" class="errorContainerClass" data-id="not-found">
             <h4>Uh-oh!</h4>
             <p>You look lost!</p>
             <p>We couldn't find the hero you were looking for.</p>

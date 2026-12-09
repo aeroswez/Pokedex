@@ -1,11 +1,11 @@
 function renderPokemonCard(index) {
-    return `<div class="showDetails">
+    return `<div class="showDetails" data-id="card" role="button">
                 <div class="showCharacters">
                     <p>#${index + 1}</p>
                     <h5>${myCharNames[index]}</h5>
                 </div>
                 <div class="showImage">
-                    <img src="${myImagesJSON[index]}" onclick="openImage(${index})">
+                    <img data-id="card-image" src="${myImagesJSON[index]}" onclick="openImage(${index})">
                 </div>
                 <div class="showType">
                     <img src="${myTypesJSON[index].typeImage1.sprites['generation-viii']['sword-shield'].symbol_icon}" alt="${myTypesJSON[index].type1}">
@@ -15,19 +15,19 @@ function renderPokemonCard(index) {
 
 
 function renderDialog(index, contentId) {
-    return `<dialog id="imageDialog${index}" tabindex="-1" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
+    return `<dialog data-id = "dialog" id="imageDialog${index}" tabindex="-1" aria-labelledby="dialogTitle" aria-describedby="dialogueDescription">
                 <header>
                     <div class="dialog-header">
-                        <h3 id="dialogTitle">${myCharNames[index]}
+                        <h3 id="dialogTitle" data-id = "overlay-pokemon-name">${myCharNames[index]}
                         </h3>
-                        <button type="button" aria-label="Close dialog" class="close-button" onclick="closeDialog(${index})">
+                        <button data-id= "close-dialog-button" type="button" aria-label="Close dialog" class="close-button" onclick="closeDialog(${index})">
                             X
                         </button>     
                     </div>
                 </header>
                 <section>
                     <div class="dialog-content" id="dialogueDescription">
-                        <img class="imageInDialog" src="${myImagesJSON[index]}">
+                        <img data-id = "dialog-image" class="imageInDialog" src="${myImagesJSON[index]}">
                     </div>
                     <div>
                         <ul class="dialog-tabs">
@@ -51,9 +51,9 @@ function renderDialog(index, contentId) {
                 </section>
                 <footer>
                     <div class="dialog-footer">
-                        <button type="button" aria-label="Previous picture" class="footer-button-back" onclick="previousImage(${index})"></button>
+                        <button data-id="prev-button" type="button" aria-label="Previous picture" class="footer-button-back" onclick="previousImage(${index})"></button>
                             <p> ${index + 1} / ${myCharNames.length}</p>
-                        <button type="button" aria-label="Next picture" class="footer-button-next" onclick="nextImage(${index})"></button>
+                        <button data-id="next-button" type="button" aria-label="Next picture" class="footer-button-next" onclick="nextImage(${index})"></button>
                     </div>
                 </footer>
             </dialog>`;
